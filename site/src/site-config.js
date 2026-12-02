@@ -7,9 +7,10 @@ export const SITE = {
   // Required for the Impressum (Swiss/EU law) as soon as the site is commercial (ads).
   // Leave empty until filled in – the page then shows a placeholder.
   contact: {
-    name: '',
-    address: '',
-    email: '',
+    name: 'Joschka Jung',
+    address: 'Voia Muloin 4, 7492 Alvaneu Dorf, Schweiz',
+    email: 'jungjoschka@gmail.com',
+    phone: '+41 77 489 12 45',
   },
 
   // Advertising. Keep `enabled: false` until the AdSense account is approved.

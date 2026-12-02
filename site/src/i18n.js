@@ -148,7 +148,7 @@ const STRINGS = {
     'ads.label': 'Anzeige', 'ads.preview': 'Werbefläche (Vorschau)', 'ads.removeWithPro': 'Werbefrei mit Pro',
     'pro.text': 'Mit FreemanMacroScope Pro nutzt du alle Inhalte ohne Werbung, für {price}.', 'pro.cta': 'Pro holen',
 
-    'legal.imprint': 'Impressum', 'legal.privacy': 'Datenschutz', 'legal.disclaimer': 'Disclaimer', 'legal.email': 'E-Mail',
+    'legal.imprint': 'Impressum', 'legal.privacy': 'Datenschutz', 'legal.disclaimer': 'Disclaimer', 'legal.email': 'E-Mail', 'legal.phone': 'Telefon',
     'legal.missing': 'wird ergänzt', 'legal.imprintNote': 'Verantwortlich für den Inhalt dieser Website.',
     'foot.disclaimer': 'Keine Anlageberatung. Alle Angaben ohne Gewähr. Daten von Dritten, automatisch verarbeitet.',
     'foot.data': 'Daten: FRED®, Federal Reserve Bank of St. Louis, sowie die jeweils genannten Originalquellen.',
@@ -304,7 +304,7 @@ const STRINGS = {
     'ads.label': 'Advertisement', 'ads.preview': 'Ad space (preview)', 'ads.removeWithPro': 'Ad-free with Pro',
     'pro.text': 'FreemanMacroScope Pro gives you everything without ads, for {price}.', 'pro.cta': 'Get Pro',
 
-    'legal.imprint': 'Imprint', 'legal.privacy': 'Privacy', 'legal.disclaimer': 'Disclaimer', 'legal.email': 'Email',
+    'legal.imprint': 'Imprint', 'legal.privacy': 'Privacy', 'legal.disclaimer': 'Disclaimer', 'legal.email': 'Email', 'legal.phone': 'Phone',
     'legal.missing': 'to be added', 'legal.imprintNote': 'Responsible for the content of this website.',
     'foot.disclaimer': 'Not investment advice. No warranty. Third-party data, processed automatically.',
     'foot.data': 'Data: FRED®, Federal Reserve Bank of St. Louis, and the original sources named on each page.',
