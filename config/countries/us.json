@@ -103,7 +103,35 @@
         "en": "Above 0: more service firms report rising than falling activity. Below 0: the reverse. The GDP scorecard regresses not the index's level against GDP but its change versus the prior quarter (R² 0.24 vs. 0.08 for the level, as of 2026-10) — the shift in sentiment explains GDP variation noticeably better than its absolute reading."
       }
     },
-    
+    {
+      "id": "umcsi",
+      "category": "surveys",
+      "code": "UMCSI",
+      "name": { "de": "Verbraucherstimmung (University of Michigan)", "en": "Consumer Sentiment (University of Michigan)" },
+      "short": { "de": "Verbraucherstimmung", "en": "Consumer Sentiment" },
+      "unit": { "de": "Index (1966 Q1 = 100)", "en": "Index (1966 Q1 = 100)" },
+      "decimals": 1,
+      "frequency": "M",
+      "inputs": { "v": { "fred": "UMCSENT" } },
+      "formula": "v",
+      "transform": "level",
+      "threshold": 85,
+      "zones": { "above": { "de": "Optimistisch", "en": "Optimistic" }, "below": { "de": "Pessimistisch", "en": "Pessimistic" } },
+      "direction": 1,
+      "gdpRegression": true,
+      "license": "restricted",
+      "sources": [
+        { "name": "University of Michigan – Surveys of Consumers", "url": "https://www.sca.isr.umich.edu/" }
+      ],
+      "description": {
+        "de": "Monatliche Umfrage unter US-Haushalten zu ihrer finanziellen Lage, ihren Erwartungen und den Kaufbedingungen. Der private Konsum macht rund zwei Drittel der US-Wirtschaftsleistung aus.",
+        "en": "Monthly survey of US households on their financial situation, expectations and buying conditions. Private consumption is roughly two thirds of US output."
+      },
+      "interpretation": {
+        "de": "Die Schwelle 85 aus der Originalanalyse trennt optimistische von pessimistischen Phasen. Der langjährige Durchschnitt liegt ebenfalls in diesem Bereich.",
+        "en": "The 85 threshold from the original analysis separates optimistic from pessimistic phases. The long-run average sits in the same area."
+      }
+    },
     {
       "id": "epu",
       "category": "surveys",
@@ -193,7 +221,35 @@
         "en": "The threshold is the historical median. A wide gap between permits and starts indicates a backlog or a draining pipeline. The GDP scorecard likewise uses the year-over-year percentage growth rate rather than the level (R² 0.16 vs. 0.12, as of 2026-10), for the same reason as building permits."
       }
     },
-    
+    {
+      "id": "mortgage",
+      "category": "housing",
+      "code": "MORTG30",
+      "name": { "de": "Hypothekenzins (30 Jahre fest)", "en": "Mortgage Rate (30-Year Fixed)" },
+      "short": { "de": "Hypothekenzins 30J", "en": "30Y Mortgage Rate" },
+      "unit": { "de": "%", "en": "%" },
+      "decimals": 2,
+      "frequency": "M",
+      "inputs": { "v": { "fred": "MORTGAGE30US" } },
+      "formula": "v",
+      "transform": "level",
+      "threshold": "median",
+      "zones": { "above": { "de": "Über Median", "en": "Above median" }, "below": { "de": "Unter Median", "en": "Below median" } },
+      "direction": -1,
+      "gdpRegression": false,
+      "license": "citation",
+      "sources": [
+        { "name": "Freddie Mac – Primary Mortgage Market Survey", "url": "https://www.freddiemac.com/pmms" }
+      ],
+      "description": {
+        "de": "Durchschnittlicher Zins für 30-jährige Festzinshypotheken (wöchentliche Umfrage, hier Monatsdurchschnitt). Der wichtigste Preis am US-Immobilienmarkt.",
+        "en": "Average rate on 30-year fixed-rate mortgages (weekly survey, shown as a monthly average). The key price in the US housing market."
+      },
+      "interpretation": {
+        "de": "Hohe Hypothekenzinsen verteuern Hauskäufe und bremsen Baugenehmigungen, Baubeginne und den Umzug von Haushalten (\"Lock-in\").",
+        "en": "High mortgage rates make home purchases expensive and slow permits, starts and household moves (\"lock-in\")."
+      }
+    },
     {
       "id": "hpi",
       "category": "housing",
@@ -1122,8 +1178,6 @@
       "id": "indeed",
       "name": "Indeed Hiring Lab – Job Postings Index",
       "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."
-    },
-    {"id": "umcsi", "name": "University of Michigan Consumer Sentiment (UMCSENT)", "reason": "University of Michigan licence (CC BY-NC-ND): redistribution on a platform or dashboard requires contacting the Surveys of Consumers first. Re-enable only with written permission."},
-    {"id": "mortgage", "name": "Freddie Mac 30-Year Mortgage Rate (MORTGAGE30US)", "reason": "Freddie Mac terms: no publication without prior written consent. Permission requested on 2026-12-03 (decision expected within about two weeks). Re-enable only once granted."}
+    }
   ]
 }

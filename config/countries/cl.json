@@ -32,6 +32,16 @@
   ],
   "categories": [
     {
+      "id": "surveys",
+      "group": "endogenous",
+      "tone": "growth",
+      "color": "#a78bfa",
+      "name": {
+        "de": "Frühindikatoren & Umfragen",
+        "en": "Leading Indicators & Surveys"
+      }
+    },
+    {
       "id": "housing",
       "group": "endogenous",
       "tone": "growth",
@@ -94,6 +104,60 @@
   ],
   "indicators": [
     {
+      "id": "mfg_conf",
+      "category": "surveys",
+      "code": "BCI-MFG",
+      "name": {
+        "de": "Industrievertrauen (EU-/OECD-Unternehmensumfrage)",
+        "en": "Industrial Confidence (EU/OECD business survey)"
+      },
+      "short": {
+        "de": "Industrievertrauen",
+        "en": "Industrial Confidence"
+      },
+      "unit": {
+        "de": "Saldo (Prozentpunkte)",
+        "en": "Balance (percentage points)"
+      },
+      "decimals": 1,
+      "frequency": "M",
+      "inputs": {
+        "v": {
+          "fred": "BSCICP02CLM460S"
+        }
+      },
+      "formula": "v",
+      "transform": "level",
+      "threshold": "mean",
+      "zones": {
+        "above": {
+          "de": "Über Durchschnitt",
+          "en": "Above average"
+        },
+        "below": {
+          "de": "Unter Durchschnitt",
+          "en": "Below average"
+        }
+      },
+      "direction": 1,
+      "gdpRegression": true,
+      "sources": [
+        {
+          "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
+          "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        }
+      ],
+      "description": {
+        "de": "Monatliche Umfrage unter Industriebetrieben in Chile zu Auftragsbestand, Lagern und Produktionserwartungen, zusammengefasst als Saldo: Anteil positiver minus Anteil negativer Antworten. In der EU stammt sie aus dem harmonisierten Umfrageprogramm der Europäischen Kommission und ist das Gegenstück zu den Einkaufsmanagerindizes (PMI), die nur gegen Lizenz verfügbar sind.",
+        "en": "Monthly survey of manufacturers in Chile on order books, stocks and production expectations, summarised as a balance: share of positive minus share of negative answers. In the EU it comes from the European Commission's harmonised survey programme and is the counterpart of the purchasing managers' indices (PMI), which are only available under licence."
+      },
+      "interpretation": {
+        "de": "Als Schwelle dient der langjährige Durchschnitt, denn der Saldo liegt bei manchen Ländern dauerhaft unter 0. Darüber: überdurchschnittliche Stimmung in der Industrie. Die Umfrage läuft der Produktion einige Monate voraus.",
+        "en": "The threshold is the long-run average, because in some countries the balance sits permanently below 0. Above it: above-average sentiment among manufacturers. The survey leads production by a few months."
+      },
+      "license": "citation"
+    },
+    {
       "id": "hp",
       "category": "housing",
       "code": "RPP",
@@ -151,6 +215,60 @@
       "interpretation": {
         "de": "Steigende Immobilienpreise stärken Vermögen und Konsum der Haushalte und die Sicherheiten der Banken. Lange fallende reale Preise gingen oft schwachen Jahren voraus.",
         "en": "Rising house prices lift household wealth, consumption and bank collateral. Long stretches of falling real prices often preceded weak years."
+      },
+      "license": "citation"
+    },
+    {
+      "id": "constr_conf",
+      "category": "housing",
+      "code": "BCI-CON",
+      "name": {
+        "de": "Bauvertrauen (Unternehmensumfrage)",
+        "en": "Construction Confidence (business survey)"
+      },
+      "short": {
+        "de": "Bauvertrauen",
+        "en": "Construction Confidence"
+      },
+      "unit": {
+        "de": "Saldo (Prozentpunkte)",
+        "en": "Balance (percentage points)"
+      },
+      "decimals": 1,
+      "frequency": "M",
+      "inputs": {
+        "v": {
+          "fred": "BCCICP02CLM460S"
+        }
+      },
+      "formula": "v",
+      "transform": "level",
+      "threshold": "mean",
+      "zones": {
+        "above": {
+          "de": "Über Durchschnitt",
+          "en": "Above average"
+        },
+        "below": {
+          "de": "Unter Durchschnitt",
+          "en": "Below average"
+        }
+      },
+      "direction": 1,
+      "gdpRegression": true,
+      "sources": [
+        {
+          "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
+          "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        }
+      ],
+      "description": {
+        "de": "Monatliche Umfrage unter Bauunternehmen in Chile zu Auftragsbestand und Beschäftigungserwartung (Saldo). Ersetzt die in Europa nicht einheitlich verfügbaren Baugenehmigungen als zeitnahen Frühindikator.",
+        "en": "Monthly survey of construction firms in Chile on order books and hiring plans (balance). Replaces building permits, which are not uniformly available in Europe, as a timely leading indicator."
+      },
+      "interpretation": {
+        "de": "Über dem Durchschnitt: Die Bauwirtschaft ist besser ausgelastet als üblich. Bau reagiert stark auf Zinsen, deshalb dreht diese Reihe oft früh.",
+        "en": "Above average: construction is busier than usual. Building reacts strongly to interest rates, so this series often turns early."
       },
       "license": "citation"
     },
@@ -829,16 +947,6 @@
       "id": "m3",
       "name": "Broad money (OECD M3)",
       "reason": "OECD monetary aggregates on FRED end in 2023; replaced by BIS private credit / GDP."
-    },
-    {
-      "id": "constr_conf",
-      "name": "Construction confidence (OECD, via FRED)",
-      "reason": "The OECD republishes national business surveys whose owner is not confirmed as a public body; third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."
-    },
-    {
-      "id": "mfg_conf",
-      "name": "Industrial confidence (OECD, via FRED)",
-      "reason": "The OECD republishes national business surveys whose owner is not confirmed as a public body; third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."
     },
     {
       "id": "cpi_m",

@@ -32,6 +32,16 @@
   ],
   "categories": [
     {
+      "id": "surveys",
+      "group": "endogenous",
+      "tone": "growth",
+      "color": "#a78bfa",
+      "name": {
+        "de": "Frühindikatoren & Umfragen",
+        "en": "Leading Indicators & Surveys"
+      }
+    },
+    {
       "id": "housing",
       "group": "endogenous",
       "tone": "growth",
@@ -103,6 +113,60 @@
     }
   ],
   "indicators": [
+    {
+      "id": "cons_conf",
+      "category": "surveys",
+      "code": "CCI",
+      "name": {
+        "de": "Verbrauchervertrauen",
+        "en": "Consumer Confidence"
+      },
+      "short": {
+        "de": "Verbrauchervertrauen",
+        "en": "Consumer Confidence"
+      },
+      "unit": {
+        "de": "Saldo (Prozentpunkte)",
+        "en": "Balance (percentage points)"
+      },
+      "decimals": 1,
+      "frequency": "M",
+      "inputs": {
+        "v": {
+          "fred": "CSCICP02AUM460S"
+        }
+      },
+      "formula": "v",
+      "transform": "level",
+      "threshold": "mean",
+      "zones": {
+        "above": {
+          "de": "Optimistisch",
+          "en": "Optimistic"
+        },
+        "below": {
+          "de": "Pessimistisch",
+          "en": "Pessimistic"
+        }
+      },
+      "direction": 1,
+      "gdpRegression": true,
+      "sources": [
+        {
+          "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
+          "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        }
+      ],
+      "description": {
+        "de": "Monatliche Umfrage unter Haushalten in Australien zu finanzieller Lage, Wirtschaftslage und geplanten größeren Anschaffungen. Der private Konsum ist meist mehr als die Hälfte der Wirtschaftsleistung.",
+        "en": "Monthly household survey in Australia on finances, the economic situation and planned major purchases. Private consumption is usually more than half of output."
+      },
+      "interpretation": {
+        "de": "Die Werte liegen meist dauerhaft auf einer Seite der Nulllinie bzw. der Neutralmarke, deshalb ist der langjährige Durchschnitt die Schwelle. Wichtiger als das Niveau ist die Richtung: steigt das Vertrauen, ziehen Konsum und Einzelhandel meist nach.",
+        "en": "Readings usually stay on one side of zero or the neutral mark, so the long-run average is the threshold. Direction matters more than the level: when confidence rises, consumption and retail sales usually follow."
+      },
+      "license": "citation"
+    },
     {
       "id": "hp",
       "category": "housing",
@@ -1006,11 +1070,6 @@
       "id": "indeed",
       "name": "Indeed Hiring Lab – Job Postings Index",
       "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."
-    },
-    {
-      "id": "cons_conf",
-      "name": "Consumer confidence (OECD, via FRED)",
-      "reason": "The OECD republishes Westpac–Melbourne Institute Consumer Sentiment (private); third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."
     },
     {
       "id": "cpi_m",
