@@ -32,16 +32,6 @@
   ],
   "categories": [
     {
-      "id": "surveys",
-      "group": "endogenous",
-      "tone": "growth",
-      "color": "#a78bfa",
-      "name": {
-        "de": "Frühindikatoren & Umfragen",
-        "en": "Leading Indicators & Surveys"
-      }
-    },
-    {
       "id": "housing",
       "group": "endogenous",
       "tone": "growth",
@@ -103,61 +93,6 @@
     }
   ],
   "indicators": [
-    {
-      "id": "capu",
-      "category": "surveys",
-      "code": "CAPU",
-      "name": {
-        "de": "Kapazitätsauslastung der Industrie",
-        "en": "Manufacturing Capacity Utilisation"
-      },
-      "short": {
-        "de": "Kapazitätsauslastung",
-        "en": "Capacity Utilisation"
-      },
-      "unit": {
-        "de": "% der Kapazität",
-        "en": "% of capacity"
-      },
-      "decimals": 1,
-      "frequency": "Q",
-      "inputs": {
-        "v": {
-          "fred": "BSCURT02NZQ160S"
-        }
-      },
-      "formula": "v",
-      "transform": "level",
-      "threshold": "mean",
-      "zones": {
-        "above": {
-          "de": "Über Durchschnitt",
-          "en": "Above average"
-        },
-        "below": {
-          "de": "Unter Durchschnitt",
-          "en": "Below average"
-        }
-      },
-      "direction": 1,
-      "gdpRegression": true,
-      "regressorTransform": "diff1",
-      "sources": [
-        {
-          "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
-          "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
-        }
-      ],
-      "description": {
-        "de": "Vierteljährliche Unternehmensumfrage: Wie stark sind die Produktionsanlagen der Industrie in Neuseeland ausgelastet?",
-        "en": "Quarterly business survey: how intensively is manufacturing capacity in New Zealand being used?"
-      },
-      "interpretation": {
-        "de": "Hohe Auslastung bedeutet Investitionsbedarf und Preisdruck, niedrige Auslastung freie Kapazitäten. In der BIP-Scorecard wird die Veränderung zum Vorquartal verwendet, nicht das Niveau.",
-        "en": "High utilisation means pressure to invest and pricing power, low utilisation means spare capacity. The GDP scorecard uses the change from the prior quarter, not the level."
-      },
-      "license": "citation"
-    },
     {
       "id": "hp",
       "category": "housing",
@@ -894,6 +829,11 @@
       "id": "m3",
       "name": "Broad money (OECD M3)",
       "reason": "OECD monetary aggregates on FRED end in 2023; replaced by BIS private credit / GDP."
+    },
+    {
+      "id": "capu",
+      "name": "Capacity utilisation (OECD, via FRED)",
+      "reason": "The OECD republishes NZIER Quarterly Survey of Business Opinion (private institute); third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."
     },
     {
       "id": "cpi_m",

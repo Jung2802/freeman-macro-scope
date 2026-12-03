@@ -114,114 +114,6 @@
   ],
   "indicators": [
     {
-      "id": "mfg_conf",
-      "category": "surveys",
-      "code": "BCI-MFG",
-      "name": {
-        "de": "Industrievertrauen (EU-/OECD-Unternehmensumfrage)",
-        "en": "Industrial Confidence (EU/OECD business survey)"
-      },
-      "short": {
-        "de": "Industrievertrauen",
-        "en": "Industrial Confidence"
-      },
-      "unit": {
-        "de": "Saldo (Prozentpunkte)",
-        "en": "Balance (percentage points)"
-      },
-      "decimals": 1,
-      "frequency": "M",
-      "inputs": {
-        "v": {
-          "fred": "BSCICP02GBM460S"
-        }
-      },
-      "formula": "v",
-      "transform": "level",
-      "threshold": "mean",
-      "zones": {
-        "above": {
-          "de": "Über Durchschnitt",
-          "en": "Above average"
-        },
-        "below": {
-          "de": "Unter Durchschnitt",
-          "en": "Below average"
-        }
-      },
-      "direction": 1,
-      "gdpRegression": true,
-      "sources": [
-        {
-          "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
-          "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
-        }
-      ],
-      "description": {
-        "de": "Monatliche Umfrage unter Industriebetrieben im Vereinigten Königreich zu Auftragsbestand, Lagern und Produktionserwartungen, zusammengefasst als Saldo: Anteil positiver minus Anteil negativer Antworten. In der EU stammt sie aus dem harmonisierten Umfrageprogramm der Europäischen Kommission und ist das Gegenstück zu den Einkaufsmanagerindizes (PMI), die nur gegen Lizenz verfügbar sind.",
-        "en": "Monthly survey of manufacturers in the United Kingdom on order books, stocks and production expectations, summarised as a balance: share of positive minus share of negative answers. In the EU it comes from the European Commission's harmonised survey programme and is the counterpart of the purchasing managers' indices (PMI), which are only available under licence."
-      },
-      "interpretation": {
-        "de": "Als Schwelle dient der langjährige Durchschnitt, denn der Saldo liegt bei manchen Ländern dauerhaft unter 0. Darüber: überdurchschnittliche Stimmung in der Industrie. Die Umfrage läuft der Produktion einige Monate voraus.",
-        "en": "The threshold is the long-run average, because in some countries the balance sits permanently below 0. Above it: above-average sentiment among manufacturers. The survey leads production by a few months."
-      },
-      "license": "citation"
-    },
-    {
-      "id": "cons_conf",
-      "category": "surveys",
-      "code": "CCI",
-      "name": {
-        "de": "Verbrauchervertrauen",
-        "en": "Consumer Confidence"
-      },
-      "short": {
-        "de": "Verbrauchervertrauen",
-        "en": "Consumer Confidence"
-      },
-      "unit": {
-        "de": "Saldo (Prozentpunkte)",
-        "en": "Balance (percentage points)"
-      },
-      "decimals": 1,
-      "frequency": "M",
-      "inputs": {
-        "v": {
-          "fred": "CSCICP02GBM460S"
-        }
-      },
-      "formula": "v",
-      "transform": "level",
-      "threshold": "mean",
-      "zones": {
-        "above": {
-          "de": "Optimistisch",
-          "en": "Optimistic"
-        },
-        "below": {
-          "de": "Pessimistisch",
-          "en": "Pessimistic"
-        }
-      },
-      "direction": 1,
-      "gdpRegression": true,
-      "sources": [
-        {
-          "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
-          "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
-        }
-      ],
-      "description": {
-        "de": "Monatliche Umfrage unter Haushalten im Vereinigten Königreich zu finanzieller Lage, Wirtschaftslage und geplanten größeren Anschaffungen. Der private Konsum ist meist mehr als die Hälfte der Wirtschaftsleistung.",
-        "en": "Monthly household survey in the United Kingdom on finances, the economic situation and planned major purchases. Private consumption is usually more than half of output."
-      },
-      "interpretation": {
-        "de": "Die Werte liegen meist dauerhaft auf einer Seite der Nulllinie bzw. der Neutralmarke, deshalb ist der langjährige Durchschnitt die Schwelle. Wichtiger als das Niveau ist die Richtung: steigt das Vertrauen, ziehen Konsum und Einzelhandel meist nach.",
-        "en": "Readings usually stay on one side of zero or the neutral mark, so the long-run average is the threshold. Direction matters more than the level: when confidence rises, consumption and retail sales usually follow."
-      },
-      "license": "citation"
-    },
-    {
       "id": "epu",
       "category": "surveys",
       "code": "EPU",
@@ -1286,6 +1178,16 @@
       "id": "indeed",
       "name": "Indeed Hiring Lab – Job Postings Index",
       "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."
+    },
+    {
+      "id": "cons_conf",
+      "name": "Consumer confidence (OECD, via FRED)",
+      "reason": "The OECD republishes CBI Industrial Trends Survey and GfK Consumer Confidence (private institutes); third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."
+    },
+    {
+      "id": "mfg_conf",
+      "name": "Industrial confidence (OECD, via FRED)",
+      "reason": "The OECD republishes CBI Industrial Trends Survey and GfK Consumer Confidence (private institutes); third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."
     },
     {
       "id": "cpi_m",

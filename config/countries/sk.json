@@ -145,6 +145,10 @@
         {
           "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
           "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        },
+        {
+          "name": "European Commission (DG ECFIN) – Business and Consumer Surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
         }
       ],
       "description": {
@@ -199,6 +203,10 @@
         {
           "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
           "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        },
+        {
+          "name": "European Commission (DG ECFIN) – Business and Consumer Surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
         }
       ],
       "description": {
@@ -253,6 +261,10 @@
         {
           "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
           "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        },
+        {
+          "name": "European Commission (DG ECFIN) – Business and Consumer Surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
         }
       ],
       "description": {
@@ -308,6 +320,10 @@
         {
           "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
           "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        },
+        {
+          "name": "European Commission (DG ECFIN) – Business and Consumer Surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
         }
       ],
       "description": {
@@ -423,6 +439,10 @@
         {
           "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
           "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        },
+        {
+          "name": "European Commission (DG ECFIN) – Business and Consumer Surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
         }
       ],
       "description": {
@@ -1051,6 +1071,10 @@
         {
           "name": "OECD – Business Tendency and Consumer Opinion Surveys (via FRED)",
           "url": "https://www.oecd.org/en/data/datasets/business-tendency-and-consumer-opinion-surveys.html"
+        },
+        {
+          "name": "European Commission (DG ECFIN) – Business and Consumer Surveys",
+          "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
         }
       ],
       "description": {

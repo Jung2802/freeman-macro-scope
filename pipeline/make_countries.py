@@ -32,6 +32,7 @@ SRC = {
     "wb_cpi": ("World Bank – World Development Indicators: Inflation, consumer prices (via FRED)", "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"),
     "epu": ("Baker, Bloom & Davis – Economic Policy Uncertainty Index (via FRED)", "https://www.policyuncertainty.com/"),
     "indeed": ("Indeed Hiring Lab – Job Postings Index (via FRED)", "https://data.indeed.com/"),
+    "ec_bcs": ("European Commission (DG ECFIN) – Business and Consumer Surveys", "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"),
 }
 
 
@@ -589,10 +590,32 @@ INDEED_DISABLED = {"id": "indeed", "name": "Indeed Hiring Lab – Job Postings I
                    "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."}
 
 
+# OECD survey data is free to reuse (also commercially) only where the OECD owns it; national surveys run by
+# private institutes stay theirs (OECD terms, section "Data"). In the EU the surveys are the European
+# Commission's harmonised programme (reuse allowed with attribution). Outside the EU only public producers are kept.
+EU = {"de", "fr", "it", "es", "nl", "be", "at", "pt", "ie", "fi", "gr", "sk", "se", "dk", "pl", "cz", "hu"}
+SURVEY_BLOCKED = {
+    "gb": ({"mfg_conf", "cons_conf"}, "CBI Industrial Trends Survey and GfK Consumer Confidence (private institutes)"),
+    "br": ({"mfg_conf", "cons_conf"}, "Fundação Getulio Vargas (FGV IBRE, private institute)"),
+    "au": ({"cons_conf"}, "Westpac–Melbourne Institute Consumer Sentiment (private)"),
+    "nz": ({"capu"}, "NZIER Quarterly Survey of Business Opinion (private institute)"),
+    "cl": ({"mfg_conf", "constr_conf"}, "national business surveys whose owner is not confirmed as a public body"),
+    "za": ({"capu"}, "capacity utilisation survey whose owner is not confirmed as a public body"),
+    "ch": ({"mfg_conf", "constr_conf", "capu"}, "KOF Swiss Economic Institute surveys (open data only confirmed for the KOF Economic Barometer)"),
+}
+SURVEY_NAMES = {"mfg_conf": "Industrial confidence", "cons_conf": "Consumer confidence", "constr_conf": "Construction confidence",
+                "capu": "Capacity utilisation"}
+
+
 def config(c):
     name = c["name"]
     # Series whose owner requires prior permission for any use beyond personal use (see FRED notes).
-    inds = [i for i in indicators(c) if i["id"] not in LICENCE_BLOCKED]
+    blocked_surveys, survey_owner = SURVEY_BLOCKED.get(c["id"], (set(), ""))
+    inds = [i for i in indicators(c) if i["id"] not in LICENCE_BLOCKED and i["id"] not in blocked_surveys]
+    if c["id"] in EU:
+        for i in inds:
+            if i.get("sources") and i["sources"][0]["name"] == SRC["oecd_bts"][0]:
+                i["sources"] = i["sources"] + src("ec_bcs")
     used = {i["category"] for i in inds}
     disabled = [
         {"id": "pmi", "name": "S&P Global / HCOB PMIs", "reason": "Commercial licence required; replaced by the EU/OECD business surveys."},
@@ -600,6 +623,9 @@ def config(c):
     ]
     if "indeed" in c["s"]:
         disabled.append(INDEED_DISABLED)
+    for k in sorted(blocked_surveys & set(c["s"])):
+        disabled.append({"id": k, "name": f"{SURVEY_NAMES[k]} (OECD, via FRED)",
+                         "reason": f"The OECD republishes {survey_owner}; third-party data is not covered by the OECD's open terms. Re-enable only with permission from the owner."})
     if "wb_cpi" in c["s"]:
         disabled.append({"id": "cpi_m", "name": "Monthly CPI (OECD MEI)", "reason": "Discontinued on FRED in 2025; annual World Bank inflation used until a monthly source is available."})
     return {
