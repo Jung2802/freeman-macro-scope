@@ -947,60 +947,6 @@
       "gdpRegression": false
     },
     {
-      "id": "indeed",
-      "category": "labour",
-      "code": "INDEED",
-      "name": {
-        "de": "Online-Stellenanzeigen (Indeed)",
-        "en": "Online Job Postings (Indeed)"
-      },
-      "short": {
-        "de": "Stellenanzeigen",
-        "en": "Job Postings"
-      },
-      "unit": {
-        "de": "Index (1. Feb. 2020 = 100)",
-        "en": "Index (1 Feb 2020 = 100)"
-      },
-      "decimals": 1,
-      "frequency": "M",
-      "inputs": {
-        "v": {
-          "fred": "IHLIDXGB"
-        }
-      },
-      "formula": "v",
-      "transform": "level",
-      "threshold": 100,
-      "zones": {
-        "above": {
-          "de": "Über Vor-Corona-Niveau",
-          "en": "Above pre-pandemic"
-        },
-        "below": {
-          "de": "Unter Vor-Corona-Niveau",
-          "en": "Below pre-pandemic"
-        }
-      },
-      "direction": 1,
-      "sources": [
-        {
-          "name": "Indeed Hiring Lab – Job Postings Index (via FRED)",
-          "url": "https://data.indeed.com/"
-        }
-      ],
-      "description": {
-        "de": "Täglich aktualisierter Index der auf Indeed ausgeschriebenen Stellen im Vereinigten Königreich, hier als Monatsdurchschnitt. Der zeitnaheste Indikator für die Arbeitsnachfrage der Unternehmen.",
-        "en": "Daily index of job postings on Indeed in the United Kingdom, shown as a monthly average. The most timely gauge of companies' demand for labour."
-      },
-      "interpretation": {
-        "de": "Über 100: mehr Stellenanzeigen als vor der Pandemie. Ein anhaltender Rückgang zeigt, dass Unternehmen bei Einstellungen vorsichtiger werden. Die Reihe beginnt erst 2020, Vergleiche sind daher kurz.",
-        "en": "Above 100: more postings than before the pandemic. A sustained decline shows firms becoming cautious about hiring. The series only starts in 2020, so comparisons are short."
-      },
-      "license": "citation",
-      "gdpRegression": false
-    },
-    {
       "id": "gdp",
       "category": "activity",
       "code": "GDP",
@@ -1335,6 +1281,11 @@
       "id": "m3",
       "name": "Broad money (OECD M3)",
       "reason": "OECD monetary aggregates on FRED end in 2023; replaced by BIS private credit / GDP."
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed Hiring Lab – Job Postings Index",
+      "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."
     },
     {
       "id": "cpi_m",

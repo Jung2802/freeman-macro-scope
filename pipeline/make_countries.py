@@ -584,14 +584,22 @@ def indicators(c):
     return out
 
 
+LICENCE_BLOCKED = {"indeed"}
+INDEED_DISABLED = {"id": "indeed", "name": "Indeed Hiring Lab – Job Postings Index",
+                   "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."}
+
+
 def config(c):
     name = c["name"]
-    inds = indicators(c)
+    # Series whose owner requires prior permission for any use beyond personal use (see FRED notes).
+    inds = [i for i in indicators(c) if i["id"] not in LICENCE_BLOCKED]
     used = {i["category"] for i in inds}
     disabled = [
         {"id": "pmi", "name": "S&P Global / HCOB PMIs", "reason": "Commercial licence required; replaced by the EU/OECD business surveys."},
         {"id": "m3", "name": "Broad money (OECD M3)", "reason": "OECD monetary aggregates on FRED end in 2023; replaced by BIS private credit / GDP."},
     ]
+    if "indeed" in c["s"]:
+        disabled.append(INDEED_DISABLED)
     if "wb_cpi" in c["s"]:
         disabled.append({"id": "cpi_m", "name": "Monthly CPI (OECD MEI)", "reason": "Discontinued on FRED in 2025; annual World Bank inflation used until a monthly source is available."})
     return {

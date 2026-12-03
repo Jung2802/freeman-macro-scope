@@ -19,7 +19,6 @@ const KEYS = [
   { k: 'retail', ids: ['retail'], dec: 1 },
   { k: 'credit', ids: ['credit', 'credit_gdp'], dec: 0 },
   { k: 'debt', ids: ['debt', 'debt_gdp'], dec: 0 },
-  { k: 'jobs', ids: ['indeed'], dec: 0 },
 ];
 const CHART_KEYS = ['gdp', 'unemp', 'infl', 'policy', 't10', 'curve', 'hp', 'credit'];
 // Lines in the comparison chart: one muted hue per country of the selected group (at most ~12 at once).

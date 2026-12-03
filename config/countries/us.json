@@ -524,35 +524,6 @@
       }
     },
     {
-      "id": "credit_spread",
-      "category": "rates",
-      "code": "BAA-10Y",
-      "name": { "de": "Kreditaufschlag (Baa-Unternehmensanleihen minus 10J)", "en": "Credit Spread (Baa Corporate minus 10Y)" },
-      "short": { "de": "Kreditaufschlag", "en": "Credit Spread" },
-      "unit": { "de": "Prozentpunkte", "en": "Percentage points" },
-      "decimals": 2,
-      "frequency": "M",
-      "inputs": { "v": { "fred": "BAA10YM" } },
-      "formula": "v",
-      "transform": "level",
-      "threshold": "median",
-      "zones": { "above": { "de": "Erhöht", "en": "Elevated" }, "below": { "de": "Niedrig", "en": "Low" } },
-      "direction": -1,
-      "gdpRegression": true,
-      "license": "restricted",
-      "sources": [
-        { "name": "Moody's – Seasoned Baa Corporate Bond Yield relative to 10-Year Treasury (via FRED: BAA10YM)", "url": "https://fred.stlouisfed.org/series/BAA10YM" }
-      ],
-      "description": {
-        "de": "Renditeaufschlag von Unternehmensanleihen mit Baa-Rating gegenüber 10-jährigen Staatsanleihen. Er misst, welche Risikoprämie Investoren für Unternehmenskredite verlangen.",
-        "en": "Yield premium of Baa-rated corporate bonds over 10-year Treasuries. It measures the risk premium investors demand for corporate credit."
-      },
-      "interpretation": {
-        "de": "Steigende Aufschläge zeigen zunehmenden Stress an den Kreditmärkten, sinkende eine entspannte Lage.",
-        "en": "Widening spreads indicate rising credit-market stress, narrowing spreads a calm environment."
-      }
-    },
-    {
       "id": "nfci",
       "category": "rates",
       "code": "NFCI",
@@ -884,35 +855,6 @@
       }
     },
     {
-      "id": "indeed",
-      "category": "labour",
-      "code": "INDEED",
-      "name": { "de": "Online-Stellenanzeigen (Indeed)", "en": "Online Job Postings (Indeed)" },
-      "short": { "de": "Stellenanzeigen", "en": "Job Postings" },
-      "unit": { "de": "Index (1. Feb. 2020 = 100)", "en": "Index (1 Feb 2020 = 100)" },
-      "decimals": 1,
-      "frequency": "M",
-      "inputs": { "v": { "fred": "IHLIDXUS" } },
-      "formula": "v",
-      "transform": "level",
-      "threshold": 100,
-      "zones": { "above": { "de": "Über Vor-Corona-Niveau", "en": "Above pre-pandemic" }, "below": { "de": "Unter Vor-Corona-Niveau", "en": "Below pre-pandemic" } },
-      "direction": 1,
-      "gdpRegression": false,
-      "license": "citation",
-      "sources": [
-        { "name": "Indeed Hiring Lab – Job Postings Index", "url": "https://data.indeed.com/" }
-      ],
-      "description": {
-        "de": "Täglich aktualisierter Index der Stellenanzeigen auf Indeed in den USA, hier als Monatsdurchschnitt. Erscheint Wochen vor dem JOLTS-Bericht.",
-        "en": "Daily index of US job postings on Indeed, shown as a monthly average. Available weeks before the JOLTS report."
-      },
-      "interpretation": {
-        "de": "Über 100: mehr Stellenanzeigen als vor der Pandemie. Läuft den offenen Stellen (JOLTS) eng voraus. Die Reihe beginnt erst 2020.",
-        "en": "Above 100: more postings than before the pandemic. Tracks job openings (JOLTS) closely and earlier. The series only starts in 2020."
-      }
-    },
-    {
       "id": "wages",
       "category": "labour",
       "code": "AHE",
@@ -1226,6 +1168,16 @@
       "id": "ism_svc",
       "name": "ISM Services PMI (formerly NMI)",
       "reason": "Same licence restriction as ISM Manufacturing PMI."
+    },
+    {
+      "id": "credit_spread",
+      "name": "Moody's Baa corporate bond spread (BAA10YM)",
+      "reason": "Moody's data may not be redistributed without Moody's prior written consent (FRED series notes). Re-enable only with a licence."
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed Hiring Lab – Job Postings Index",
+      "reason": "Copyrighted, pre-approval required: Indeed allows no external distribution without permission. Re-enable only with written permission from Indeed."
     }
   ]
 }

@@ -27,7 +27,7 @@ const STRINGS = {
     'world.leader': 'Stärkstes Momentum', 'world.laggard': 'Schwächstes Momentum', 'world.avg': 'Durchschnitt aller Länder', 'world.count': 'Länder',
     'world.k.gdp': 'Reales BIP (annualisiert)', 'world.k.unemp': 'Arbeitslosenquote', 'world.k.infl': 'Inflation', 'world.k.policy': 'Leitzins',
     'world.k.t10': '10J-Rendite', 'world.k.curve': 'Zinskurve', 'world.k.hp': 'Immobilienpreise', 'world.k.retail': 'Einzelhandel',
-    'world.k.credit': 'Privatkredit / BIP', 'world.k.debt': 'Staatsschulden / BIP', 'world.k.jobs': 'Stellenanzeigen (Indeed)',
+    'world.k.credit': 'Privatkredit / BIP', 'world.k.debt': 'Staatsschulden / BIP',
     'world.note.us': 'USA: Inflation = CPI, Zinskurve = 10J–2J, Einzelhandel nominal.',
 
     'ov.title': '{country} – Makro-Überblick',
@@ -183,7 +183,7 @@ const STRINGS = {
     'world.leader': 'Strongest momentum', 'world.laggard': 'Weakest momentum', 'world.avg': 'Average of all countries', 'world.count': 'Countries',
     'world.k.gdp': 'Real GDP (annualised)', 'world.k.unemp': 'Unemployment rate', 'world.k.infl': 'Inflation', 'world.k.policy': 'Policy rate',
     'world.k.t10': '10Y yield', 'world.k.curve': 'Yield curve', 'world.k.hp': 'House prices', 'world.k.retail': 'Retail sales',
-    'world.k.credit': 'Private credit / GDP', 'world.k.debt': 'Government debt / GDP', 'world.k.jobs': 'Job postings (Indeed)',
+    'world.k.credit': 'Private credit / GDP', 'world.k.debt': 'Government debt / GDP',
     'world.note.us': 'US: inflation = CPI, yield curve = 10Y–2Y, retail sales nominal.',
 
     'ov.title': '{country} – Macro Overview',
