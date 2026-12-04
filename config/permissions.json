@@ -1,0 +1,26 @@
+{
+  "_note": "Written permissions from rights holders. fetch.py marks every indicator whose FRED inputs all match a rule as licence 'permission' and shows the citation. Correspondence: Projekte-Privat/Boersenhandel/Makro-Dashboard/LIZENZ-ANFRAGEN.md",
+  "rules": [
+    {
+      "holder": "International Monetary Fund",
+      "match": ["^GGGDTA[A-Z]{2}A188N$", "^GGNLBA[A-Z]{2}A188N$", "^NGDPRSAXDC[A-Z]{2}Q$", "^PIORECRUSDM$", "^PCOALAUUSDM$"],
+      "granted": "2026-12-03",
+      "citation": "Source: International Monetary Fund (IMF). Used with permission.",
+      "conditions": "Site and IMF data must stay freely accessible to the public; advertising is allowed."
+    },
+    {
+      "holder": "University of Michigan, Surveys of Consumers",
+      "match": ["^UMCSENT$"],
+      "granted": "2026-12-04",
+      "citation": "Surveys of Consumers, Survey Research Center, University of Michigan. Copyright © 1946–2026 The Regents of the University of Michigan. https://www.sca.isr.umich.edu/",
+      "conditions": "Free site only. Paying viewers or advertising will require a licence."
+    },
+    {
+      "holder": "Federal Reserve Bank of New York",
+      "match": ["^GACDISA066MSFRBNY$"],
+      "granted": "2026-12-03",
+      "citation": "Empire State Manufacturing Survey: Federal Reserve Bank of New York. Used with permission; no endorsement implied.",
+      "conditions": "Follow the Bank's Terms of Use; advertising allowed, but never name the New York Fed in ads or as an endorsement."
+    }
+  ]
+}

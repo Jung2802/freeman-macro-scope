@@ -159,7 +159,7 @@ export async function renderPage(el, { name, country }) {
           <thead><tr><th>${t('tbl.indicator')}</th><th>${t('tbl.source')}</th><th>FRED</th><th>${t('info.license')}</th></tr></thead>
           <tbody>${cfg.indicators.filter((i) => i.category === cat.id).map((i) => `<tr>
             <td><a href="#/${country}/${i.id}">${esc(L(i.short))}</a></td>
-            <td>${i.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('<br>')}</td>
+            <td>${i.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('<br>')}${(i.citations || []).map((c) => `<br><small>${esc(c)}</small>`).join('')}</td>
             <td class="mono">${Object.values(i.inputs).map((x) => `<a href="https://fred.stlouisfed.org/series/${esc(x.fred)}" target="_blank" rel="noopener">${esc(x.fred)}</a>`).join('<br>')}</td>
             <td>${t('lic.' + (i.license || 'public'))}</td></tr>`).join('')}</tbody>
         </table></div>`).join('')}

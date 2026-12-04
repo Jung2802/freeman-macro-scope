@@ -130,7 +130,7 @@ const STRINGS = {
     'info.direction': 'Wirkungsrichtung im Score',
     'info.dirPos': 'steigender Wert = Wirtschaft zieht an bzw. Preisdruck steigt (+)', 'info.dirNeg': 'steigender Wert = Wirtschaft kühlt ab bzw. Preisdruck sinkt (−)', 'info.dirNone': 'nicht bewertet (dient als Hintergrund, Wirkung nicht eindeutig)',
     'info.fetched': 'Zuletzt abgerufen', 'info.license': 'Nutzung',
-    'lic.public': 'Öffentliche Daten (Behörde)', 'lic.citation': 'Frei mit Quellenangabe', 'lic.restricted': 'Urheberrechtlich geschützt – Quelle wird genannt',
+    'lic.public': 'Öffentliche Daten (Behörde)', 'lic.citation': 'Frei mit Quellenangabe', 'lic.restricted': 'Urheberrechtlich geschützt – Quelle wird genannt', 'lic.permission': 'Mit schriftlicher Erlaubnis des Rechteinhabers', 'info.citation': 'Quellenangabe',
     'info.sources': 'Originalquellen', 'info.rawSeries': 'Rohdaten (FRED)',
     'info.fredNote': 'Abruf über FRED®, Federal Reserve Bank of St. Louis. Die Werte werden automatisch übernommen und umgerechnet.',
 
@@ -286,7 +286,7 @@ const STRINGS = {
     'info.direction': 'Direction in score',
     'info.dirPos': 'rising value = economy strengthening or price pressure rising (+)', 'info.dirNeg': 'rising value = economy cooling or price pressure easing (−)', 'info.dirNone': 'not scored (background only, impact not clear-cut)',
     'info.fetched': 'Last retrieved', 'info.license': 'Usage',
-    'lic.public': 'Public data (government agency)', 'lic.citation': 'Free with attribution', 'lic.restricted': 'Copyrighted – source credited',
+    'lic.public': 'Public data (government agency)', 'lic.citation': 'Free with attribution', 'lic.restricted': 'Copyrighted – source credited', 'lic.permission': 'Used with written permission of the rights holder', 'info.citation': 'Citation',
     'info.sources': 'Original sources', 'info.rawSeries': 'Raw data (FRED)',
     'info.fredNote': 'Retrieved via FRED®, Federal Reserve Bank of St. Louis. Values are taken over and transformed automatically.',
 

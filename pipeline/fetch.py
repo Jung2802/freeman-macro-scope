@@ -235,6 +235,33 @@ def write_json(path: Path, data) -> None:
     tmp.replace(path)
 
 
+PERMISSIONS = ROOT / "config" / "permissions.json"
+
+
+def apply_permissions(cfg: dict, rules: list[dict] | None = None) -> None:
+    """Attach the citations rights holders asked for. An indicator counts as 'permission' only when
+    every one of its FRED inputs is covered by a written permission; otherwise it keeps its licence
+    and still shows the citations of the covered inputs."""
+    import re
+    if rules is None:
+        rules = json.loads(PERMISSIONS.read_text(encoding="utf-8"))["rules"] if PERMISSIONS.exists() else []
+    for ind in cfg.get("indicators", []):
+        ids = [v["fred"] for v in ind.get("inputs", {}).values() if isinstance(v, dict) and v.get("fred")]
+        if not ids:
+            continue
+        cites, covered = [], 0
+        for sid in ids:
+            rule = next((r for r in rules if any(re.match(p, sid) for p in r["match"])), None)
+            if rule:
+                covered += 1
+                if rule["citation"] not in cites:
+                    cites.append(rule["citation"])
+        if cites:
+            ind["citations"] = cites
+        if covered == len(ids):
+            ind["license"] = "permission"
+
+
 def run_country(cfg_path: Path) -> tuple[dict, list[str]]:
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     cid = cfg["id"]
@@ -264,6 +291,7 @@ def run_country(cfg_path: Path) -> tuple[dict, list[str]]:
         write_json(out_dir / "recessions.json", [])
 
     # The site reads the config from the data folder so there is one source of truth.
+    apply_permissions(cfg)
     write_json(out_dir / "config.json", cfg)
     index = {"country": cid, "fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "indicators": status}
     write_json(out_dir / "index.json", index)

@@ -560,6 +560,7 @@ export async function renderIndicator(el, { country, id, tab }) {
               <tr><td>${t('info.direction')}</td><td>${dirText}</td></tr>
               <tr><td>${t('info.fetched')}</td><td>${dateTime(index.fetchedAt)}</td></tr>
               <tr><td>${t('info.license')}</td><td>${t('lic.' + (ind.license || 'public'))}</td></tr>
+              ${(ind.citations || []).length ? `<tr><td>${t('info.citation')}</td><td>${ind.citations.map(esc).join('<br>')}</td></tr>` : ''}
             </tbody></table>
           </div>
         </div>
