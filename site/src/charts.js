@@ -1,4 +1,4 @@
-// Chart.js helpers in the site's visual language (near-black, Inter, hairlines).
+// Chart.js helpers in the site's visual language (near-black, Source Sans 3, hairlines).
 /* global Chart */
 import { periodIndex } from './analysis.js';
 
@@ -8,7 +8,7 @@ export const C = {
   green: '#a3c4e8', red: '#c4a47c', gold: '#c4a47c', blue: '#7f9bbd', purple: '#b8cce4',
   sky: '#a3c4e8', amber: '#c4a47c', grid: 'rgba(255,255,255,0.05)', line: '#d3d8df',
 };
-const FONT = "'IBM Plex Mono', ui-monospace, monospace";   // axis ticks, tooltips and legends read as instrument values
+const FONT = "'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif";   // axis ticks, tooltips and legends
 
 export function rgba(hex, a) {
   const h = hex.replace('#', '');
@@ -23,7 +23,7 @@ export function setupDefaults() {
   Chart.defaults.color = C.text2;
   Chart.defaults.borderColor = C.border;
   Chart.defaults.font.family = FONT;
-  Chart.defaults.font.size = 11;
+  Chart.defaults.font.size = 12;
   Chart.defaults.animation.duration = 350;
   Chart.defaults.maintainAspectRatio = false;
   Object.assign(Chart.defaults.plugins.tooltip, {
@@ -76,7 +76,7 @@ export function thresholdLine(thr, label, color = C.purple) {
       ctx.moveTo(a.left, ty); ctx.lineTo(a.right, ty); ctx.stroke();
       ctx.setLineDash([]);
       if (label) {
-        ctx.font = `10.5px ${FONT}`;
+        ctx.font = `11.5px ${FONT}`;
         ctx.fillStyle = rgba(color, 0.85);
         ctx.textAlign = 'right';
         ctx.fillText(label, a.right - 4, ty - 4);
@@ -172,7 +172,7 @@ export function lineChart(canvas, { labels, datasets, yFmt = (v) => v, xFmt, too
     options: {
       responsive: true,
       interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { display: legend, position: 'top', labels: { boxWidth: 8, font: { size: 10 } } }, tooltip },
+      plugins: { legend: { display: legend, position: 'top', labels: { boxWidth: 8, font: { size: 11 } } }, tooltip },
       scales,
       elements: { point: { radius: 0, hoverRadius: 4 }, line: { tension: 0.25 } },
     },
@@ -198,7 +198,7 @@ export function doughnut(canvas, { labels, data, colors, tooltip = {} }) {
   return new Chart(canvas.getContext('2d'), {
     type: 'doughnut',
     data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0 }] },
-    options: { responsive: true, cutout: '62%', plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }, tooltip } },
+    options: { responsive: true, cutout: '62%', plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, tooltip } },
   });
 }
 
@@ -209,7 +209,7 @@ export function scatter(canvas, { datasets, xFmt = (v) => v, yFmt = (v) => v, to
     data: { datasets },
     options: {
       responsive: true,
-      plugins: { tooltip, legend: { display: true, position: 'top', labels: { boxWidth: 8, font: { size: 10 } } } },
+      plugins: { tooltip, legend: { display: true, position: 'top', labels: { boxWidth: 8, font: { size: 11 } } } },
       scales: { x: { grid: { color: C.grid }, ticks: { callback: xFmt } }, y: { grid: { color: C.grid }, ticks: { callback: yFmt } } },
     },
     plugins,

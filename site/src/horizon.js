@@ -133,7 +133,7 @@ export function initHorizon(planet, layer) {
     const e = k * k * (3 - 2 * k);
     const c = from && k < 1 ? { cx: from.cx + (circle.cx - from.cx) * e, cy: from.cy + (circle.cy - from.cy) * e, r: from.r + (circle.r - from.r) * e, bottom: circle.top + circle.height } : { ...circle, bottom: circle.top + circle.height };
     const near = Math.min(1, scrollY / ((innerHeight || 800) * 1.1));
-    ctx.font = '400 10px Inter, system-ui, sans-serif';
+    ctx.font = '500 11px "Source Sans 3", system-ui, sans-serif';
     ctx.textBaseline = 'alphabetic';
     if (!textW) textW = ctx.measureText(text).width;
     const rr = c.r * 1.025 + 6;                      // just outside the glow of the horizon

@@ -20,7 +20,7 @@ site/                      ← die fertige Website (statisch, kein Build-Schritt
   src/cosmos.js            ← Hintergrund: Sterne, Sternschnuppen, Scroll-Effekte, Einblend-Animationen
   src/horizon.js           ← Erde (Originalfoto, fest rechts) und Wechselkurs-Laufband entlang ihres Horizonts
   src/markets.js           ← Börsen und Handelszeiten für die Box „Börsen gerade“
-  assets/css/app.css       ← gesamtes Design: Tokens oben (Farben, Radien, Schriften Inter + IBM Plex Mono)
+  assets/css/app.css       ← gesamtes Design: Tokens oben (Farben, Radien, Schriften Newsreader + Source Sans 3)
   src/site-config.js       ← Werbung, Pro-Version, Impressum-Kontakt
   data/                    ← von der Pipeline erzeugt (nicht von Hand bearbeiten)
 tests/                     ← Tests (node --test)
