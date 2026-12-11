@@ -8,6 +8,7 @@ import { renderIndicator } from './views/indicator.js';
 import { renderCompare } from './views/compare.js';
 import { renderPage } from './views/pages.js';
 import { renderWorld } from './views/world.js';
+import { searchButton, initSearch, refreshSearch } from './search-ui.js';
 import { initCosmos, reveal, setEarth, preloadEarths } from './cosmos.js';
 
 const app = document.getElementById('app');
@@ -89,6 +90,7 @@ function header() {
     </a>
     <nav class="mainnav">${nav.map(([h, n, a]) => `<a href="${h}" class="${a ? 'active' : ''}">${n}</a>`).join('')}</nav>
     <div class="top-controls">
+      ${searchButton()}
       ${selectors()}
       <div class="lang-switch" role="group" aria-label="${esc(t('nav.lang'))}">${LANGS.map((l) => `<button data-lang="${l}" class="${l === getLang() ? 'active' : ''}">${l.toUpperCase()}</button>`).join('')}</div>
     </div>`;
@@ -146,6 +148,7 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   setLang(b.dataset.lang);
   footer();
+  refreshSearch();
   render();
 });
 document.addEventListener('change', (e) => {
@@ -166,6 +169,7 @@ window.addEventListener('hashchange', render);
 (async function init() {
   document.documentElement.lang = getLang();
   initCosmos();
+  initSearch({ country: () => country });
   try { countries = await loadCountries(); } catch { /* keep default */ }
   footer();
   await render();

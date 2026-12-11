@@ -36,6 +36,9 @@ jobs:
         if: github.event_name != 'push'
         run: python pipeline/fetch.py
 
+      - name: Build search index
+        run: python pipeline/make_search.py
+
       - name: Test analysis and data
         run: node --test tests/*.test.mjs
 

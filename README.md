@@ -12,6 +12,7 @@ config/countries/us.json   ← EIN Land = EINE Datei: Kategorien, Indikatoren, Q
 config/countries/de.json … ← 32 weitere Länder (Euroraum, Europa, Asien-Pazifik, Amerika, Südafrika): von pipeline/make_countries.py erzeugt
 pipeline/fetch.py          ← lädt Rohdaten (FRED-CSV, kein API-Key), rechnet um, schreibt site/data/
 pipeline/make_countries.py ← Vorlage für die internationalen Länder (gemeinsame Indikatoren, Serien-IDs je Land)
+pipeline/make_search.py    ← baut site/data/search.json, den Index der Suche (alle Indikatoren, laufender Workflow-Schritt)
 pipeline/make_pairs.py     ← Vorlage für die 27 Währungspaare (eurusd.json, usdchf.json, eurpln.json …; audusd.json bleibt handgepflegt)
 site/                      ← die fertige Website (statisch, kein Build-Schritt)
   index.html, sw.js, manifest.webmanifest   (PWA: installierbar, offline-fähig)
@@ -19,6 +20,9 @@ site/                      ← die fertige Website (statisch, kein Build-Schritt
   src/views/*.js           ← Übersicht, Indikator-Detail, Vergleich, Länderradar (world.js), Inhaltsseiten
   src/cosmos.js            ← Hintergrund: Sterne, Sternschnuppen, Scroll-Effekte, Einblend-Animationen
   src/horizon.js           ← Erde (Originalfoto, fest rechts) und Wechselkurs-Laufband entlang ihres Horizonts
+  src/search-engine.js     ← Suchmaschine: Tippfehler, Wortstämme, Teilwörter, Rangfolge (rein, ohne DOM, getestet)
+  src/search-terms.js      ← Suchwörterbuch: Synonyme in DE/EN/FR/ES/IT …, Ländernamen, Notenbanken, Währungen
+  src/search-ui.js         ← Lupe in der Kopfzeile + Suchfenster (Taste „/“ oder Strg/⌘+K)
   src/markets.js           ← Börsen und Handelszeiten für die Box „Börsen gerade“
   assets/css/app.css       ← gesamtes Design: Tokens oben (Farben, Radien, Schriften Newsreader + Source Sans 3)
   src/site-config.js       ← Werbung, Pro-Version, Impressum-Kontakt
@@ -37,6 +41,8 @@ python -m http.server 8080 --directory site   # → http://localhost:8080
 ```
 
 ## Häufige Änderungen
+
+- **Suche verbessern:** Fehlt ein Begriff (z. B. ein Fachwort in einer Sprache), in `site/src/search-terms.js` bei der passenden Gruppe unter `w` ergänzen. Eine neue Gruppe braucht `t` (Titelwörter, die den Indikator auslösen) und `w` (alle Wörter, unter denen er auch gefunden werden soll). Neue Indikatoren erscheinen automatisch, sobald `make_search.py` gelaufen ist.
 
 - **Indikator hinzufügen:** Eintrag in `config/countries/us.json` ergänzen (`inputs` = FRED-Serien-IDs,
   `formula`, `transform` = `level`/`yoy`, `threshold`, `direction`, Texte, Quellen). Danach `fetch.py` ausführen. Fertig.

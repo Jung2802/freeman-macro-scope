@@ -13,6 +13,7 @@ async function getJSON(path) {
   return cache.get(path);
 }
 
+export const loadSearchIndex = () => getJSON('data/search.json');
 export const loadCountries = () => getJSON('data/countries.json');
 export const loadConfig = (c) => getJSON(`data/${c}/config.json`);
 export const loadIndex = (c) => getJSON(`data/${c}/index.json`);
